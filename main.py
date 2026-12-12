@@ -1,4 +1,5 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI
+from auth.routes import auth_router
 
 app = FastAPI(
     title="Jobs Radar",
@@ -6,11 +7,5 @@ app = FastAPI(
     version="1.0.0"
 )
 
-main_router = APIRouter(tags=["main"])
 
-@main_router.get("/")
-async def health():
-    return{"mensagem": "OK"} 
-
-
-app.include_router(main_router)
+app.include_router(auth_router)
